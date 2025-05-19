@@ -1,14 +1,13 @@
 import sys
 from datetime import datetime
-
-import requests
 import semver
 from packaging.version import Version as PyPIVersion
+from security import safe_requests
 
 
 def get_latest_version(package_name, tag_version):  
     # Returns latest version, and T/F as to whether it needs to be incremented
-    response = requests.get(f"https://test.pypi.org/pypi/{package_name}/json")  
+    response = safe_requests.get(f"https://test.pypi.org/pypi/{package_name}/json")  
     if response.status_code == 200:  
         data = response.json()  
         # Flatten the list of files for all releases and get the latest upload  

@@ -2,10 +2,9 @@ import os
 import warnings
 from typing import Any, Literal, Optional, Union
 
-import requests
-
 import dspy
 from dsp.utils import dotdict
+from security import safe_requests
 
 
 class YouRM(dspy.Retrieve):
@@ -99,7 +98,7 @@ class YouRM(dspy.Retrieve):
         for query in queries:
             headers = {"X-API-Key": self.ydc_api_key}
             params = self._generate_params(query)
-            response = requests.get(
+            response = safe_requests.get(
                 f"https://api.ydc-index.io/{self.endpoint}",
                 params=params,
                 headers=headers,
