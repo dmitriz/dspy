@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import math
 import os
-import pickle
 import re
 from collections import defaultdict
 from enum import Enum
@@ -19,6 +18,7 @@ from dsp.utils import deduplicate
 from dspy.evaluate import Evaluate
 
 from .base_task import BaseTask
+import fickling
 
 # Must point to a MedDra download with mdhier.asc
 data_dir = '/future/u/okhattab/data/2023/MedDraV2/meddra_23_0_english/MedAscii' # NOTE: EDIT THIS LINE 
@@ -313,7 +313,7 @@ def parse_mdhier(data_dir):
 
     # load counts
     with open(count_file, "rb") as fp:
-        counts = pickle.load(fp)
+        counts = fickling.load(fp)
 
     # create ontology tree
     root = Node(id="root", term="root", level=Level.ROOT)
