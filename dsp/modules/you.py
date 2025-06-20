@@ -52,7 +52,7 @@ class You(LM):
         headers = {"x-api-key": self.ydc_api_key}
         params = {"query": prompt}  # DSPy `kwargs` are ignored as they are not supported by the API
 
-        response = requests.post(self.request_endpoint, headers=headers, json=params)
+        response = requests.post(self.request_endpoint, headers=headers, json=params, timeout=60)
         response.raise_for_status()
 
         data = response.json()

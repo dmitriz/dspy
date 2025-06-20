@@ -103,7 +103,7 @@ class YouRM(dspy.Retrieve):
                 f"https://api.ydc-index.io/{self.endpoint}",
                 params=params,
                 headers=headers,
-            )
+            timeout=60)
             response.raise_for_status()
             results = response.json()
 

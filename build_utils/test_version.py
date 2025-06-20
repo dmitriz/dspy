@@ -8,7 +8,7 @@ from packaging.version import Version as PyPIVersion
 
 def get_latest_version(package_name, tag_version):  
     # Returns latest version, and T/F as to whether it needs to be incremented
-    response = requests.get(f"https://test.pypi.org/pypi/{package_name}/json")  
+    response = requests.get(f"https://test.pypi.org/pypi/{package_name}/json", timeout=60)  
     if response.status_code == 200:  
         data = response.json()  
         # Flatten the list of files for all releases and get the latest upload  

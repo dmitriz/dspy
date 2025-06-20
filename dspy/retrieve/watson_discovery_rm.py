@@ -82,7 +82,7 @@ class WatsonDiscoveryRM(dspy.Retrieve):
                     headers=headers,
                     auth=HTTPBasicAuth("apikey", self.apikey),
                     data=payload,
-                )
+                timeout=60)
                 
                 discovery_results.raise_for_status()
 

@@ -82,7 +82,7 @@ class CloudflareAI(LM):
 
         json_payload = {"messages": messages, "max_tokens": self.kwargs["max_tokens"], **kwargs}
 
-        response = requests.post(self.base_url, headers=self.headers, json=json_payload)  # noqa: S113 - There is a backoff decorator which handles timeout
+        response = requests.post(self.base_url, headers=self.headers, json=json_payload, timeout=60)  # noqa: S113 - There is a backoff decorator which handles timeout
         response.raise_for_status()
 
         """
