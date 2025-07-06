@@ -2,13 +2,13 @@ import dspy
 
 from tqdm import tqdm
 from copy import deepcopy
-from random import sample
 from pydantic import BaseModel
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, List, Tuple, Optional
 
 from .teleprompt import Teleprompter
 from dspy.predict.avatar import ActionOutput
+import secrets
 
 
 DEFAULT_MAX_EXAMPLES = 10
@@ -196,10 +196,10 @@ class AvatarOptimizer(Teleprompter):
             print(f"Sampling {self.max_positive_inputs} positive examples and {self.max_negative_inputs} negative examples")
 
             if self.max_positive_inputs and len(pos_inputs) > self.max_positive_inputs:
-                pos_inputs = sample(pos_inputs, self.max_positive_inputs)
+                pos_inputs = secrets.SystemRandom().sample(pos_inputs, self.max_positive_inputs)
 
             if self.max_negative_inputs and len(neg_inputs) > self.max_negative_inputs:
-                neg_inputs = sample(neg_inputs, self.max_negative_inputs)
+                neg_inputs = secrets.SystemRandom().sample(neg_inputs, self.max_negative_inputs)
 
             feedback = self.comparator(
                 instruction=best_actor.actor.signature.instructions,

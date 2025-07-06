@@ -1,7 +1,6 @@
 import logging
 import os
 import pickle
-import random
 import sys
 import textwrap
 from collections import defaultdict
@@ -25,6 +24,7 @@ from dspy.teleprompt.utils import (
     set_signature,
     setup_logging,
 )
+import secrets
 
 try:
     import wandb
@@ -143,7 +143,7 @@ class MIPROv2(Teleprompter):
         BOLD = "\033[1m"
         ENDC = "\033[0m"  # Resets the color to default
 
-        random.seed(seed)
+        secrets.SystemRandom().seed(seed)
         valset = valset or trainset
         estimated_prompt_model_calls = 10 + self.n * len(
                 student.predictors(),
@@ -242,7 +242,7 @@ class MIPROv2(Teleprompter):
                 )
 
             # Setup random seeds
-            random.seed(seed)
+            secrets.SystemRandom().seed(seed)
             np.random.seed(seed)
 
             # Log current file to log_dir

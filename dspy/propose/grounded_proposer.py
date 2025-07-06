@@ -1,4 +1,3 @@
-import random
 import re
 
 import dspy
@@ -7,6 +6,7 @@ from dspy.propose.utils import create_example_string, create_predictor_level_his
 from dspy.teleprompt.utils import get_signature
 
 from .propose_base import Proposer
+import secrets
 
 # Hardcoded variables (TODO: update)
 MAX_INSTRUCT_IN_HISTORY = 5  # 10
@@ -280,7 +280,7 @@ class GroundedProposer(Proposer):
         if self.set_tip_randomly:
             print("Using a randomly generated configuration for our grounded proposer.")
             # Randomly select the tip
-            selected_tip_key = random.choice(list(TIPS.keys()))
+            selected_tip_key = secrets.choice(list(TIPS.keys()))
             selected_tip = TIPS[selected_tip_key]
             self.use_tip = bool(
                 selected_tip,
@@ -289,7 +289,7 @@ class GroundedProposer(Proposer):
 
         if self.set_history_randomly:
             # Randomly select whether or not we're using instruction history
-            use_history = random.random() < 0.5
+            use_history = secrets.SystemRandom().random() < 0.5
             self.use_instruct_history = use_history
             print(f"Use history T/F: {self.use_instruct_history}")
 

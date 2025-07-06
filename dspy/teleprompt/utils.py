@@ -2,11 +2,11 @@ import inspect
 import logging
 import math
 import os
-import random
 import shutil
 import sys
 
 import numpy as np
+import secrets
 
 try:
     from IPython.core.magics.code import extract_symbols
@@ -32,7 +32,7 @@ def create_minibatch(trainset, batch_size=50):
     batch_size = min(batch_size, len(trainset))
 
     # Randomly sample indices for the mini-batch
-    sampled_indices = random.sample(range(len(trainset)), batch_size)
+    sampled_indices = secrets.SystemRandom().sample(range(len(trainset)), batch_size)
 
     # Create the mini-batch using the sampled indices
     minibatch = [trainset[i] for i in sampled_indices]
@@ -292,7 +292,7 @@ def create_n_fewshot_demo_sets(
     
     starter_seed = seed
     # Shuffle the trainset with the starter seed
-    random.Random(starter_seed).shuffle(trainset)
+    secrets.SystemRandom().Random(starter_seed).shuffle(trainset)
 
     # Go through and create each candidate set
     for seed in range(-3, num_candidate_sets):
@@ -327,8 +327,8 @@ def create_n_fewshot_demo_sets(
 
         else:
             # shuffled few-shot
-            random.Random(seed).shuffle(trainset2)
-            size = random.Random(seed).randint(min_num_samples, max_bootstrapped_demos)
+            secrets.SystemRandom().Random(seed).shuffle(trainset2)
+            size = secrets.SystemRandom().Random(seed).randint(min_num_samples, max_bootstrapped_demos)
 
             teleprompter = BootstrapFewShot(
                 metric=metric,
